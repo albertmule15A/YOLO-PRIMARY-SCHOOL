@@ -1,0 +1,422 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOLO PRIMARY SCHOOL</title>
+  <style>
+    :root {
+      --primary: #0b4ea3;
+      --primary-dark: #082f5b;
+      --accent: #ffb703;
+      --text: #17324a;
+      --muted: #5f6f85;
+      --bg: #f5f9ff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+    header {
+      background: rgba(7, 41, 83, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+    }
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+    }
+    .logo { display: flex; flex-direction: column; align-items: flex-start; font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: 0.03em; }
+    .hero-welcome {
+      font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0;
+      animation: fadeSlideIn 1.2s ease forwards;
+      animation-delay: 0.3s;
+      text-align: center;
+    }
+    .hero-content {
+      text-align: center;
+      animation: fadeInUp 1.2s ease both;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-weight: 600;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      transition: background 0.25s ease;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.16); }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; width: 42px; height: 42px; flex-direction: column; justify-content: space-between; padding: 0; }
+    .menu-toggle .bar { display: block; width: 100%; height: 3px; border-radius: 999px; background: white; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .nav-links { display: flex; align-items: center; }
+    .nav-links.open { display: flex; }
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      overflow: hidden;
+      background: #0f2340;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 183, 3, 0.16), transparent 28%), radial-gradient(circle at bottom right, rgba(31, 132, 239, 0.18), transparent 24%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      animation: slideShow 10s infinite;
+      will-change: opacity, transform;
+    }
+    .hero-slide:nth-child(1) { background-image: url('images/school.jpg'); animation-delay: 0s; }
+    .hero-slide:nth-child(2) { background-image: url('images/teachers.jpg'); animation-delay: 2s; }
+    .hero-slide:nth-child(3) { background-image: url('images/teacher2.jpg.jpg'); animation-delay: 4s; }
+    .hero-slide:nth-child(4) { background-image: url('images/health.jpg'); animation-delay: 6s; }
+    .hero-slide:nth-child(5) { background-image: url('images/pupis1.jpg'); animation-delay: 8s; }
+    @keyframes slideShow {
+      0%, 100% { opacity: 0; transform: scale(1.06); }
+      10%, 20% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(3, 28, 58, 0.45), rgba(12, 74, 134, 0.22));
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      align-items: center;
+      color: white;
+      justify-items: center;
+      padding: 2.4rem 1.2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,183,3,0.95);
+      color: #563400;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.16);
+    }
+    .hero h1 { font-size: clamp(2.4rem, 4.8vw, 3.8rem); margin-bottom: 0.9rem; line-height: 1.15; letter-spacing: -0.01em; }
+    .hero p { font-size: 1.16rem; color: #e7f0ff; line-height: 1.9; max-width: 900px; }
+    .motto {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffd36a;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0.25rem 0 0.9rem;
+    }
+    .mission-box {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+      max-width: 760px;
+      text-align: left;
+    }
+    .mission-box strong { color: #ffd36a; display: block; margin-bottom: 0.35rem; }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      text-decoration: none;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, #1f84ef, #0b4ea3); color: white; box-shadow: 0 10px 22px rgba(11, 78, 163, 0.25); }
+    .btn-secondary { background: white; color: #0b4ea3; }
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.2rem 1.4rem;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 2rem;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(11, 78, 163, 0.08);
+      color: var(--primary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    .section-title { color: var(--primary); font-size: clamp(1.7rem, 2.7vw, 2.2rem); margin-bottom: 0.8rem; }
+    .section-header p { color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .card {
+      background: white;
+      padding: 1.4rem;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(10, 52, 96, 0.08);
+      border: 1px solid #e8f0fb;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(10, 52, 96, 0.12); }
+    .card h4 { color: var(--primary); margin-bottom: 0.45rem; font-size: 1.14rem; }
+    .card p { font-size: 1.02rem; line-height: 1.8; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+    .stat {
+      background: linear-gradient(135deg, #ffffff, #f0f7ff);
+      border-radius: 18px;
+      padding: 1.2rem;
+      text-align: center;
+      border: 1px solid #deeaf9;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .stat strong { font-size: 1.35rem; color: var(--primary); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .feature-card {
+      background: linear-gradient(135deg, #ffffff, #f7fbff);
+      border: 1px solid #e4eefc;
+      border-radius: 20px;
+      padding: 1.35rem;
+      box-shadow: 0 10px 24px rgba(10, 52, 96, 0.08);
+    }
+    .feature-card h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 1.14rem; }
+    .feature-card p { font-size: 1.02rem; line-height: 1.8; }
+    .feature-banner {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.3rem;
+      background: linear-gradient(135deg, rgba(11,78,163,0.09), rgba(255,183,3,0.12));
+      border: 1px solid #dcecff;
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(10, 52, 96, 0.06);
+    }
+    .feature-banner strong { color: var(--primary); font-size: 1.05rem; }
+    .feature-banner p { color: var(--muted); margin-top: 0.25rem; }
+    .animate { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .animate.visible { opacity: 1; transform: translateY(0); }
+    footer {
+      background: #07121d;
+      color: #dcdfe6;
+      padding: 1.2rem 1rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+    .footer-brand { font-weight: 500; color: #e7ebf2; margin: 0; }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .social-links a {
+      color: #cbd4e2;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .social-links a:hover { color: #ffffff; }
+    @media (max-width: 1024px) { .hero-content { grid-template-columns: 1fr; } .cards, .stats, .gallery { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { nav { flex-direction: column; gap: 0.8rem; } .menu-toggle { display: flex; } .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; margin-top: 0.75rem; background: rgba(7,41,83,0.94); padding: 1rem 1rem 1.2rem; border-radius: 18px; } .nav-links.open { display: flex; } .nav-links a { margin: 0.4rem 0; } .footer-content { flex-direction: column; align-items: center; text-align: center; } .social-links { justify-content: center; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div>
+        <div class="logo">YOLO PRIMARY SCHOOL</div>
+      </div>
+      <button class="menu-toggle" aria-expanded="false" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-content animate">
+      <div>
+        <div class="hero-welcome">Welcome to Yolo Primary School</div>
+        <span class="badge">Excellence in every lesson</span>
+        <h1>Inspiring Young Minds, Building Bright Futures</h1>
+        <p>Yolo Primary School is committed to nurturing excellence, discipline, and lifelong learning in every child.</p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="about.html">Explore Our Story</a>
+          <a class="btn btn-secondary" href="contact.html">Visit the School</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section animate">
+    <div class="section-header">
+      <span class="pill">Why Families Choose Us</span>
+      <h2 class="section-title">A school where children feel safe, seen, and supported</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h4>Safe Learning</h4>
+        <p>Our school offers a secure and welcoming space where every child can thrive.</p>
+      </div>
+      <div class="card">
+        <h4>Quality Teaching</h4>
+        <p>Experienced educators deliver meaningful lessons that inspire curiosity and growth.</p>
+      </div>
+      <div class="card">
+        <h4>Our Mission</h4>
+        <p>We nurture every child in a caring, values-based school community that promotes excellence, discipline, and lifelong learning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section animate">
+    <div class="section-header">
+      <span class="pill">School Excellence</span>
+      <h2 class="section-title">A nurturing school for every learner</h2>
+      <p>We combine academic strength with care, discipline, and values to help each child grow into a confident and responsible citizen.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h4>Academic Growth</h4>
+        <p>Students receive meaningful lessons that build knowledge, curiosity, and a love for lifelong learning.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Character Development</h4>
+        <p>We nurture discipline, respect, empathy, and leadership through daily school life and guidance.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Safe Community</h4>
+        <p>Every learner is welcomed in a happy, secure environment where effort and achievement are celebrated.</p>
+      </div>
+    </div>
+    <div class="feature-banner">
+      <div>
+        <strong>Every child matters</strong>
+        <p>We are committed to helping every learner discover their full potential in a supportive and inclusive school community.</p>
+      </div>
+      <a class="btn btn-primary" href="contact.html">Get in Touch</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <p class="footer-brand">© 2026 Yolo Primary School. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!expanded));
+        navLinks.classList.toggle('open');
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
